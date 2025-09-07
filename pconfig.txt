@@ -1,0 +1,12 @@
+# pconfig.txt - Ping Sweeper configuration
+# continuous_mode: loop sweeps (True/False)
+# export_logs: write results to 'ip logs' after each sweep (True/False)
+# server_reporting: send scan results to API endpoint (True/False)
+# api_route: API endpoint URL for server reporting
+# secret_key: API authentication key
+
+continuous_mode=False
+export_logs=True
+server_reporting=True
+api_route=http://localhost:3000/api/ipin
+secret_key=apikey
