@@ -5,8 +5,8 @@
 # api_route: API endpoint URL for server reporting
 # secret_key: API authentication key
 
-continuous_mode=False
+continuous_mode=True
 export_logs=True
 server_reporting=True
 api_route=http://localhost:3000/api/ipin
-secret_key=apikey
+secret_key=3o0VGEsaVv9AXXOuq3j9v1WJZSEPaeH

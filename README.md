@@ -10,6 +10,7 @@ A Python-based network ping sweeper tool that allows you to scan IP ranges, indi
 - **Cross-platform**: Works on Windows, macOS, and Linux
 - **Continuous Mode**: Option to continuously loop scans
 - **Logging**: Export scan results to timestamped log files
+- **Server Reporting**: Send scan results to remote API endpoints with authentication
 - **Settings Management**: Toggle various options through an interactive menu
 
 ## Requirements
@@ -81,6 +82,7 @@ Access the settings menu by selecting option 's' from the main menu. Available s
 
 - **Continuous Mode**: Loop sweeps continuously (True/False)
 - **Export Logs**: Write results to log files after each sweep (True/False)
+- **Server Reporting**: Send scan results to API endpoint (True/False)
 
 ### Configuration File
 
@@ -90,10 +92,87 @@ Settings are stored in `pconfig.txt`:
 # pconfig.txt - Ping Sweeper configuration
 # continuous_mode: loop sweeps (True/False)
 # export_logs: write results to 'ip logs' after each sweep (True/False)
+# server_reporting: send scan results to API endpoint (True/False)
+# api_route: API endpoint URL for server reporting
+# secret_key: API authentication key
 
 continuous_mode=False
 export_logs=True
+server_reporting=False
+api_route=http://localhost:3000/api/ipin
+secret_key=apikey
 ```
+
+## Server Reporting
+
+PingSweeper can automatically send scan results to a remote API endpoint for centralized monitoring and analysis.
+
+### How Server Reporting Works
+
+When server reporting is enabled, after each scan completes, the tool sends individual ping results to your configured API endpoint via HTTP POST requests.
+
+#### API Request Format
+
+Each ping result is sent as a separate POST request with the following JSON payload:
+
+```json
+{
+  "ip_address": "192.168.1.1",
+  "status": "up",
+  "response_time": 45
+}
+```
+
+#### Request Headers
+
+- `Content-Type: application/json`
+- `X-API-Key: [your_secret_key]`
+
+#### Configuration
+
+1. **Enable Server Reporting**: Set `server_reporting=True` in `pconfig.txt` or use the settings menu
+2. **Configure API Endpoint**: Set `api_route` to your API URL (e.g., `http://localhost:3000/api/ipin`)
+3. **Set Authentication Key**: Configure `secret_key` with your API authentication token give from the server. Find the server here:
+
+ipsweeperfront.vercel.app
+
+#### Example API Endpoint
+
+Your API endpoint should accept POST requests and handle the JSON payload. Example Node.js/Express endpoint:
+
+```javascript
+app.post("/api/ipin", (req, res) => {
+  const { ip_address, status, response_time } = req.body;
+  const apiKey = req.headers["x-api-key"];
+
+  // Validate API key
+  if (apiKey !== "your_expected_key") {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  // Process the ping result
+  console.log(`IP: ${ip_address}, Status: ${status}, Time: ${response_time}ms`);
+
+  res.status(200).json({ success: true });
+});
+```
+
+#### Error Handling
+
+- If the API route is not configured, server reporting is skipped
+- If the secret key is not configured, server reporting is skipped
+- Network errors are logged but don't stop the scanning process
+- HTTP errors (non-200 responses) are logged for each failed request
+
+#### When Results Are Sent
+
+Server reporting occurs after each complete scan:
+
+- **Range Scans**: After scanning all 254 IPs in the range
+- **File Scans**: After pinging all IPs in the file
+- **Auto Scans**: After scanning all hosts in the detected network
+
+Results are sent individually for each pinged host, allowing your API to process them in real-time.
 
 ## Logging
 

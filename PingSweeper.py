@@ -128,8 +128,14 @@ def send_results_to_api(targets_results):
         return
     
     api_route = settings.get("api_route", "")
+    secret_key = settings.get("secret_key", "")
+    
     if not api_route:
         print("[!] API route not configured. Skipping server reporting.")
+        return
+    
+    if not secret_key:
+        print("[!] Secret key not configured. Skipping server reporting.")
         return
     
     try:
@@ -141,9 +147,14 @@ def send_results_to_api(targets_results):
                     "response_time": result["response_time"]
                 }
                 
+                headers = {
+                    'Content-Type': 'application/json',
+                    'X-API-Key': secret_key
+                }
+                
                 response = requests.post(
                     api_route,
-                    headers={'Content-Type': 'application/json'},
+                    headers=headers,
                     data=json.dumps(data),
                     timeout=10
                 )
