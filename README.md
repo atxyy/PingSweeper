@@ -11,6 +11,7 @@ A Python-based network ping sweeper tool that allows you to scan IP ranges, indi
 - **Continuous Mode**: Option to continuously loop scans
 - **Logging**: Export scan results to timestamped log files
 - **Server Reporting**: Send scan results to remote API endpoints with authentication
+- **Premade Server**: Ready-to-use server at [ipsweeperfront.vercel.app](https://ipsweeperfront.vercel.app) with web dashboard
 - **Settings Management**: Toggle various options through an interactive menu
 
 ## Requirements
@@ -132,9 +133,26 @@ Each ping result is sent as a separate POST request with the following JSON payl
 
 1. **Enable Server Reporting**: Set `server_reporting=True` in `pconfig.txt` or use the settings menu
 2. **Configure API Endpoint**: Set `api_route` to your API URL (e.g., `http://localhost:3000/api/ipin`)
-3. **Set Authentication Key**: Configure `secret_key` with your API authentication token give from the server. Find the server here:
+3. **Set Authentication Key**: Configure `secret_key` with your API authentication token from the server
 
-ipsweeperfront.vercel.app
+### 🚀 **Premade Server/Endpoint Available!**
+
+**Ready-to-use server**: [ipsweeperfront.vercel.app](https://ipsweeperfront.vercel.app)
+
+This premade server provides:
+
+- **Complete API endpoint** for receiving ping results
+- **Web dashboard** to view scan results in real-time
+- **Authentication system** with API keys
+- **Data persistence** to store and track network scans
+- **No setup required** - just update your `api_route` in `pconfig.txt`
+
+To use the premade server:
+
+1. Visit [ipsweeperfront.vercel.app](https://ipsweeperfront.vercel.app) to get your API key
+2. Set `api_route=https://ipsweeperfront.vercel.app/api/ipin` in your `pconfig.txt`
+3. Set `secret_key` to the API key from the website
+4. Enable `server_reporting=True` and start scanning!
 
 #### Example API Endpoint
 
@@ -283,7 +301,7 @@ PingSweeper/
 
 ## License
 
-Created by Atay H
+Created by Atay Hassan
 
 ## Contributing
 
